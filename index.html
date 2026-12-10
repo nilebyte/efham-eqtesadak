@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>افهم اقتصادك</title>
+<meta name="description" content="موقع توعوي مستقل بالعربية بلغة بسيطة يشرح ليه البنزين والدولار والعيش والدهب بيغلوا في مصر، وإيه الفايدة والاستيراد والتصدير. كل موضوع فيه خلاصة قصيرة وخطوات وحاسبة بسيطة وأرقام بمصادرها.">
+<meta property="og:title" content="افهم اقتصادك">
+<meta property="og:description" content="ليه الأسعار بتغلى؟ شرح بسيط بالمصري من غير تعقيد: البنزين، الدولار، العيش، الدهب، الفايدة — بحاسبات وأرقام بمصادرها.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#0b6e7a">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: عمود واحد وخط كبير. كل موضوع: سؤال، خلاصة في جملتين، خطوات، حاسبة، وبعدين تفاصيل مطوية للي عايز يتأكد */
+:root{
+  --bg:#f2f5f6; --surface:#ffffff; --ink:#10262e; --muted:#4a5f67; --line:#cfdadd;
+  --accent:#0b6e7a; --accent-soft:#dcedf0; --up:#b4361f; --up-soft:#f8e3de;
+  --bar:#0b6e7a; --bar2:#9db6bc;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1f; --surface:#132830; --ink:#e6f0f2; --muted:#a3b9c0; --line:#25414a;
+  --accent:#4fc3d1; --accent-soft:#16363e; --up:#ff9a85; --up-soft:#3a1f1a;
+  --bar:#4fc3d1; --bar2:#3e6571; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f; --surface:#132830; --ink:#e6f0f2; --muted:#a3b9c0; --line:#25414a;
+  --accent:#4fc3d1; --accent-soft:#16363e; --up:#ff9a85; --up-soft:#3a1f1a;
+  --bar:#4fc3d1; --bar2:#3e6571; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:19px;line-height:1.95;margin:0;
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.4;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,8vw,3rem);font-weight:700}
+h2{font-size:1.6rem;font-weight:600}
+h3{font-size:1.2rem;font-weight:600;margin:1.4rem 0 .3rem}
+p{margin:.6rem 0}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+header{padding-block:2.2rem 1rem}
+.brand{display:flex;align-items:center;gap:.9rem}
+.brand svg{width:58px;height:58px;flex:none;border-radius:14px;box-shadow:0 4px 14px rgba(11,110,122,.28)}
+.tag{display:inline-block;font-size:.8rem;color:var(--accent);background:var(--accent-soft);padding:.15rem .8rem;border-radius:99px;margin-bottom:.8rem}
+.lead{font-size:1.15rem;color:var(--muted)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:1.2rem}
+.menu a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;font-weight:500;line-height:1.5}
+.menu a:hover,.menu a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.today{margin-top:1.6rem}
+.today h2{font-size:1.1rem;color:var(--muted);font-weight:500}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.6rem;margin-top:.6rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;min-width:0}
+.stat b{display:block;font-family:var(--f-display);font-size:1.6rem;font-weight:600;line-height:1.5}
+.stat span{font-size:.85rem;color:var(--muted);line-height:1.5;display:block}
+.asof{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+section{padding-block:2.4rem 0;border-top:2px solid var(--line);margin-top:2.4rem;scroll-margin-top:1rem}
+.short{background:var(--accent-soft);border-radius:14px;padding:.9rem 1.1rem;margin-block:1rem}
+.short b{display:block;font-family:var(--f-display);font-size:.95rem;color:var(--accent);margin-bottom:.1rem}
+.short p{margin:0;font-size:1.1rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:.6rem 0;display:grid;gap:.5rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:600;background:var(--accent);color:var(--surface);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-size:1rem;margin-top:.15rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-block:1.2rem}
+.box h3{margin-top:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{padding:.6rem .5rem;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.9rem}
+.up{color:var(--up);font-weight:600}
+.bars{display:grid;gap:.8rem;margin-top:.8rem}
+.bar{display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;align-items:center;font-size:1rem}
+.bar .track{grid-column:1/-1}
+.track{background:var(--bg);border-radius:8px;height:20px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--bar);border-radius:0 8px 8px 0}
+.fill.b2{background:var(--bar2)}
+.fill.red{background:var(--up)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem;margin-top:.6rem}
+label{display:block;font-size:.95rem;color:var(--muted);margin-bottom:.2rem;line-height:1.5}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;min-height:3rem}
+input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.result{margin-top:1rem;padding:.9rem 1.1rem;border-radius:12px;background:var(--accent-soft)}
+.result b{font-family:var(--f-display);font-size:1.35rem}
+details{margin-top:1.4rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+summary{cursor:pointer;padding:.8rem 1.1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:.6rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1.4;color:var(--accent)}
+details[open] summary::after{content:"−"}
+.inner{padding:0 1.1rem 1rem;font-size:1rem;line-height:1.85}
+.src{font-size:.85rem;color:var(--muted);margin-top:.8rem;line-height:1.7}
+.note{font-size:.95rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.two>div{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.two h3{margin-top:0}
+.two ul{margin:.4rem 0 0;padding-right:1.2rem}
+.two li{margin:.3rem 0}
+.ext h3{color:var(--accent)} .loc h3{color:var(--up)}
+dl{margin:.4rem 0 0}
+dt{font-weight:600;margin-top:.8rem}
+dd{margin:0}
+footer{margin-top:3rem;padding-top:1.5rem;border-top:2px solid var(--line);font-size:.95rem;color:var(--muted)}
+footer li{margin:.3rem 0}
+</style>
+</head>
+<body>
+<div dir="rtl" lang="ar" class="wrap">
+<header>
+  <span class="tag">مبادرة توعوية مستقلة · مش تابعة لأي جهة حكومية</span>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" role="img" aria-label="أيقونة افهم اقتصادك"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b6e7a"/><stop offset="1" stop-color="#12879a"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg)"/><rect x="13" y="38" width="9" height="14" rx="2" fill="#ffffff" opacity="0.55"/><rect x="27.5" y="30" width="9" height="22" rx="2" fill="#ffffff" opacity="0.8"/><rect x="42" y="21" width="9" height="31" rx="2" fill="#ffffff"/><polyline points="14,32 30,23 44,14" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36,12 45,12.5 44.5,21" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>افهم اقتصادك</h1>
+  </div>
+  <p class="lead">ليه الأسعار بتغلى؟ شرح بسيط من غير تعقيد. الدنيا كلها بتمر بظروف صعبة، ومصر بتتحرك وسطها. لما نفهم الصورة صح، نقف مع بلدنا ونفهم قبل ما نحكم.</p>
+  <nav class="menu" aria-label="المواضيع">
+    <a href="#fuel">ليه البنزين بيغلى؟</a>
+    <a href="#dollar">ليه الدولار بيغلّي كل حاجة؟</a>
+    <a href="#bread">ليه العيش والقمح بيتأثروا؟</a>
+    <a href="#gold">ليه الدهب بيتغير كل يوم؟</a>
+    <a href="#rates">يعني إيه فايدة؟</a>
+    <a href="#trade">مصر بتشتري وبتبيع إيه؟</a>
+    <a href="#moving">مصر بتتحرك إزاي؟</a>
+    <a href="#us">إحنا نعمل إيه؟</a>
+    <a href="#words">معاني الكلمات الصعبة</a>
+  </nav>
+  <div class="today">
+    <h2>الأسعار النهارده</h2>
+    <div class="strip">
+      <div class="stat"><b class="num">26.50</b><span>لتر بنزين 95 (جنيه)</span></div>
+      <div class="stat"><b class="num">24.50</b><span>لتر بنزين 92 (جنيه)</span></div>
+      <div class="stat"><b class="num">54</b><span>الدولار تقريبًا (جنيه)</span></div>
+      <div class="stat"><b class="num">5,920</b><span>جرام دهب عيار 21 (جنيه)</span></div>
+    </div>
+    <div class="asof">الأرقام لحد 10 ديسمبر 2026. تحت كل موضوع تلاقي مصدر الأرقام.</div>
+  </div>
+</header>
+
+<section id="fuel">
+  <h2>ليه البنزين بيغلى؟</h2>
+  <div class="short"><b>الخلاصة</b><p>مصر بتشتري جزء كبير من البترول بالدولار. فلما البترول في العالم يغلى أو الدولار يغلى، البنزين عندنا بيغلى. ولجنة حكومية بتحسب السعر الجديد وتعلنه كل حوالي 3 شهور.</p></div>
+  <h3>إزاي بيحصل؟</h3>
+  <ol class="steps">
+    <li><span>سعر البترول في العالم بيتغير (وكمان الشحن والتأمين).</span></li>
+    <li><span>الدولار بيغلى قدام الجنيه، فنفس البترول بيكلفنا جنيهات أكتر.</span></li>
+    <li><span>اللجنة تحسب الاتنين وتعلن سعر اللتر الجديد. الزيادة في المرة الواحدة ما تزيدش عن 10%.</span></li>
+  </ol>
+  <div class="box scroll">
+    <h3>الأسعار الجديدة من 10 ديسمبر (جنيه لكل لتر)</h3>
+    <table>
+      <tr><th>النوع</th><th>قبل</th><th>بعد</th><th>الزيادة</th></tr>
+      <tr><td>بنزين 95</td><td class="num">24.00</td><td class="num"><b>26.50</b></td><td class="up num">+2.50</td></tr>
+      <tr><td>بنزين 92</td><td class="num">22.25</td><td class="num"><b>24.50</b></td><td class="up num">+2.25</td></tr>
+      <tr><td>بنزين 80</td><td class="num">20.75</td><td class="num"><b>22.75</b></td><td class="up num">+2.00</td></tr>
+      <tr><td>سولار</td><td class="num">20.50</td><td class="num"><b>22.50</b></td><td class="up num">+2.00</td></tr>
+    </table>
+  </div>
+  <p>دي تاني زيادة في 2026. الأولى كانت يوم 10 مارس بزيادة 3 جنيه في لتر البنزين. اللجنة هتجتمع تاني في آخر مارس 2027.</p>
+  <h3>ليه زادوه المرة دي؟</h3>
+  <p>ما حدش بيصحى يقرر يغلّي على الناس. الحكومة حسبت ميزانيتها على إن برميل البترول بـ 75 دولار والدولار بـ 49 جنيه، والواقع في العالم بقى أغلى من كده بسبب الحرب في المنطقة وتكلفة الشحن. فاضطرت تعدّل السعر لتغطية الفرق. ومصر كمان ماشية في خطة مع صندوق النقد الدولي لتخفيف الدعم تدريجيًا.</p>
+  <div class="box">
+    <h3>احسب الزيادة عليك</h3>
+    <div class="calc">
+      <div><label for="f-type">بتحط أنهي نوع؟</label>
+        <select id="f-type"><option value="95">بنزين 95</option><option value="92" selected>بنزين 92</option><option value="80">بنزين 80</option><option value="d">سولار</option></select></div>
+      <div><label for="f-l">كام لتر في الشهر؟</label><input id="f-l" type="number" min="0" value="100" inputmode="numeric"></div>
+    </div>
+    <div class="result" id="f-out" aria-live="polite"></div>
+  </div>
+  <details>
+    <summary>أرقام وتفاصيل ومصادر</summary>
+    <div class="inner">
+      <p>رويترز نقلت إن أسعار البترول العالمية هدأت في الأسابيع الأخيرة، والوزارة ذكرت الفرق مع افتراضات الموازنة كسبب للزيادة. المعادلة بتربط سعر خام برنت (سعر البترول العالمي) وسعر الدولار وتكلفة التوريد. غاز السيارات زاد من 13 لـ 15.5 جنيه للمتر المكعب (حوالي 19%). أسعار 10 مارس 2026: بنزين 95 كان 24، و92 كان 22.25، و80 كان 20.75، والسولار 20.5. وقبلها كانت 21 و19.25 و17.75.</p>
+      <div class="src">المصادر: رويترز عبر TimesLIVE وArab News (10 ديسمبر 2026)، الأهرام أونلاين (10 مارس و15 أكتوبر 2026)، Bernama/Xinhua، اليوم السابع.</div>
+    </div>
+  </details>
+</section>
+
+<section id="dollar">
+  <h2>ليه الدولار بيغلّي كل حاجة؟</h2>
+  <div class="short"><b>الخلاصة</b><p>مصر بتشتري من بره حوالي ضعف اللي بتبيعه، وبتدفع بالدولار. فلما الدولار يغلى، أي حاجة مستوردة بتغلى، ومعاها كل حاجة بتدخل في صناعتها.</p></div>
+  <h3>إزاي بيحصل؟</h3>
+  <ol class="steps">
+    <li><span>المستورد بيدفع بالدولار.</span></li>
+    <li><span>الدولار يغلى، فيدفع جنيهات أكتر لنفس السلعة.</span></li>
+    <li><span>التاجر يزود السعر علينا.</span></li>
+  </ol>
+  <div class="bars">
+    <div class="bar"><span>ديسمبر 2025</span><b class="num">47.67 جنيه</b><div class="track"><div class="fill b2" style="width:85%"></div></div></div>
+    <div class="bar"><span>3 ديسمبر 2026</span><b class="num">53.97 جنيه</b><div class="track"><div class="fill" style="width:96.4%"></div></div></div>
+    <div class="bar"><span>أعلى سعر (26 أكتوبر 2026)</span><b class="num">حوالي 56 جنيه</b><div class="track"><div class="fill red" style="width:100%"></div></div></div>
+  </div>
+  <p>الدولار زاد حوالي 13% في سنة. والأسعار بشكل عام زادت 12% في سنة (لحد أكتوبر 2026).</p>
+  <div class="box">
+    <h3>سلعة مستوردة سعرها بالدولار</h3>
+    <div class="calc">
+      <div><label for="d-p">سعرها كام دولار؟</label><input id="d-p" type="number" min="0" value="100" inputmode="decimal"></div>
+    </div>
+    <div class="result" id="d-out" aria-live="polite"></div>
+  </div>
+  <details>
+    <summary>أرقام وتفاصيل ومصادر</summary>
+    <div class="inner">
+      <p>أكتر بنود زادت في سنة (أكتوبر 2026 مقارنة بأكتوبر 2025): التعليم 20%، والسكن والمياه والكهرباء 24.1%، والأكل والشرب 7.5%. التضخم الأساسي (من غير الأكل المتغير والطاقة) 13.1%.</p>
+      <p>في المقابل، تحويلات المصريين العاملين بره زادت 20.4% في يوليو–سبتمبر 2026 لحوالي 13 مليار دولار، وده بيدخل دولار للبلد.</p>
+      <div class="src">المصادر: البنك المركزي المصري عبر صدى البلد (4 ديسمبر 2026)، الخليج (1 و3 ديسمبر 2026)، الجهاز المركزي للتعبئة العامة والإحصاء عبر مصر تيليجراف وأموال الغد، بنكي جيت. رقم ديسمبر 2025 هو سعر البيع في البنك المركزي يوم 10 ديسمبر 2025.</div>
+    </div>
+  </details>
+</section>
+
+<section id="bread">
+  <h2>ليه العيش والقمح بيتأثروا؟</h2>
+  <div class="short"><b>الخلاصة</b><p>مصر أكبر دولة في العالم بتشتري قمح. حوالي 62% من القمح اللي بنستهلكه بنشتريه من بره. وأي مشكلة في الدول اللي بنشتري منها بتوصل للمخبز.</p></div>
+  <h3>إزاي بيحصل؟</h3>
+  <ol class="steps">
+    <li><span>بنشتري حوالي 12.5 مليون طن قمح في السنة، أغلبها من روسيا وأوكرانيا.</span></li>
+    <li><span>لو في حرب أو مشاكل شحن في البحر الأسود، القمح بيغلى أو بيتأخر.</span></li>
+    <li><span>الدولة بتشتري القمح الأغلى وبتفضل تبيع العيش المدعوم بسعر ثابت، والفرق بتتحمله الميزانية. وبتشتري من الفلاح المصري كمان بسعر 16,500 جنيه للطن لتشجيع زراعة القمح.</span></li>
+  </ol>
+  <div class="bars">
+    <div class="bar"><span>القمح اللي بنستهلكه: المستورد</span><b class="num">62%</b><div class="track"><div class="fill" style="width:62%"></div></div></div>
+    <div class="bar"><span>القمح المستورد من روسيا وأوكرانيا (النصف الأول 2026)</span><b class="num">أكتر من 82%</b><div class="track"><div class="fill" style="width:82%"></div></div></div>
+  </div>
+  <p>رغيف العيش المدعوم بـ 20 قرش من 2024، بعد ما كان 5 قروش لسنين طويلة.</p>
+  <details>
+    <summary>أرقام وتفاصيل ومصادر</summary>
+    <div class="inner">
+      <p>استهلاك القمح في مصر حوالي 20.3 مليون طن في السنة. في سبتمبر 2026 سعر قمح (12.5% بروتين) الواصل لمصر زاد حوالي 70 دولار للطن من يوليو. الدولة بتشتري القمح المحلي من الفلاح بـ 16,500 جنيه للطن.</p>
+      <p>مقترح متداول عند المستوردين: تحويل الدعم لفلوس نقدية (حوالي 325 جنيه للفرد في الشهر). ده لسه مقترح، مش قرار.</p>
+      <div class="src">المصادر: S&P Global (يوليو وسبتمبر ونوفمبر 2026)، UkrAgroConsult، المنصة (27 أغسطس 2026)، USDA عبر Producer. رقم حجم دعم الغذاء (140 مليار جنيه) جاي من مستوردين في تقرير S&P Global وليس رقمًا رسميًا.</div>
+    </div>
+  </details>
+</section>
+
+<section id="gold">
+  <h2>ليه الدهب بيتغير كل يوم؟</h2>
+  <div class="short"><b>الخلاصة</b><p>الدهب بيتباع بالدولار في العالم كله. فلما الدولار يغلى عندنا، الدهب بيغلى بالجنيه حتى لو سعره في العالم ثابت.</p></div>
+  <h3>إزاي بيحصل؟</h3>
+  <ol class="steps">
+    <li><span>سعر الأونصة (حوالي 31 جرام) بيتحدد في العالم بالدولار.</span></li>
+    <li><span>بنقسمه على 31 عشان نجيب سعر الجرام، وبنضرب في الدولار بالجنيه.</span></li>
+    <li><span>بنضرب في نسبة العيار (عيار 21 يعني 21 من 24).</span></li>
+  </ol>
+  <div class="box">
+    <h3>لو الدولار زاد، الدهب هيزيد كام؟</h3>
+    <div class="calc">
+      <div><label for="g-g">عندك كام جرام عيار 21؟</label><input id="g-g" type="number" min="0" value="10" inputmode="decimal"></div>
+      <div><label for="g-up">والدولار زاد كام جنيه؟</label><input id="g-up" type="number" min="0" value="1" step="0.5" inputmode="decimal"></div>
+    </div>
+    <div class="result" id="g-out" aria-live="polite"></div>
+    <p class="note">الحساب بافتراض إن سعر الأونصة في العالم ثابت (3,790.45 دولار).</p>
+  </div>
+  <details>
+    <summary>أرقام وتفاصيل ومصادر</summary>
+    <div class="inner">
+      <p>يوم 6 ديسمبر 2026: الأونصة 3,790.45 دولار، وجرام عيار 21 بـ 5,920 جنيه، وعيار 24 بـ 6,765 جنيه (سعر البيع). السعر النظري بالمعادلة أقل شوية، والفرق حوالي 3% بيمثل هامش السوق المحلي.</p>
+      <div class="src">المصادر: بنكي جيت والخليج (6 و7 ديسمبر 2026)، البنك المركزي المصري.</div>
+    </div>
+  </details>
+</section>
+
+<section id="rates">
+  <h2>يعني إيه فايدة، وإيه علاقة أمريكا؟</h2>
+  <div class="short"><b>الخلاصة</b><p>الفايدة هي اللي البنك بيدفعه لك على فلوسك، واللي بتدفعه له على القرض. البنك المركزي بيرفعها عشان يوقف الغلاء ويحافظ على الجنيه. وأمريكا لما ترفع فايدتها، الفلوس بتروح لهناك، ومصر ممكن ترفع فايدتها علشان فلوس الأجانب ما تخرجش.</p></div>
+  <div class="two">
+    <div><h3>ليه ممكن يرفع؟</h3>
+      <ul><li>لو الأسعار زادت بسرعة، الناس تدخر بدل ما تصرف.</li>
+      <li>لو الأجانب بيسحبوا فلوسهم والدولار بيغلى (حصل قرب أكتوبر 2026).</li></ul></div>
+    <div><h3>إيه تمن الفايدة العالية؟</h3>
+      <ul><li>القروض بتبقى أغلى على الناس والشركات.</li>
+      <li>الحكومة بتدفع فوايد أكتر على ديونها.</li>
+      <li>الشغل والنمو بيبطّأوا.</li></ul></div>
+  </div>
+  <p>الفايدة دلوقتي: 19% على الإيداع و20% على الإقراض. المركزي ثبتها يوم 3 ديسمبر 2026. الغلاء السنوي نزل من 14.9% في يوليو لـ 12% في أكتوبر 2026. والمركزي هدفه ينزّله لحوالي 7% (يعني بين 5 و9%)، والطريق لسه فيه مشوار.</p>
+  <details>
+    <summary>أرقام وتفاصيل ومصادر</summary>
+    <div class="inner scroll">
+      <table>
+        <tr><th>الرقم</th><th>القيمة</th></tr>
+        <tr><td>فايدة الإيداع / الإقراض</td><td class="num">19% / 20%</td></tr>
+        <tr><td>إجمالي الخفض من أبريل 2025 لفبراير 2026</td><td class="num">8.25 نقطة مئوية</td></tr>
+        <tr><td>الغلاء السنوي، أكتوبر 2026</td><td class="num">12%</td></tr>
+        <tr><td>صافي شراء الأجانب لأذون الدين، الربع الثاني 2026</td><td class="num">11.66 مليار دولار</td></tr>
+      </table>
+      <div class="src">المصادر: البنك المركزي المصري عبر مصر تيليجراف وبنكي جيت والبيان والعربية، الجهاز المركزي للتعبئة العامة والإحصاء، عكاظ.</div>
+    </div>
+  </details>
+</section>
+
+<section id="trade">
+  <h2>مصر بتشتري وبتبيع إيه؟</h2>
+  <div class="short"><b>الخلاصة</b><p>مصر بتشتري من بره أكتر من اللي بتبيعه. الفرق ده لازم يتغطى بدولارات داخلة من مصادر تانية، زي تحويلات المصريين اللي شغالين بره.</p></div>
+  <div class="bars">
+    <div class="bar"><span>اللي اشترته مصر في 2025</span><b class="num">97.5 مليار دولار</b><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><span>اللي باعته مصر في 2025</span><b class="num">51.4 مليار دولار</b><div class="track"><div class="fill b2" style="width:52.7%"></div></div></div>
+    <div class="bar"><span>الفرق (العجز)</span><b class="num">46.1 مليار دولار</b><div class="track"><div class="fill red" style="width:47.3%"></div></div></div>
+  </div>
+  <div class="two">
+    <div><h3>بنشتري إيه؟</h3><ul><li>مواد نص مصنعة بتدخل في الصناعة: 35.8% من الواردات.</li><li>وقود: 17.3%.</li></ul></div>
+    <div><h3>من مين؟</h3><ul><li>الصين: 18.6% من الواردات.</li><li>أمريكا: 12.6%.</li><li>الاتحاد الأوروبي: 21.3 مليار دولار في 2025.</li></ul></div>
+  </div>
+  <p>مثال: وارداتنا من أمريكا زادت من 7.6 مليار دولار في 2024 لـ 13 مليار في 2025. أغلب الزيادة وقود (7.8 مليار دولار بعد ما كان 3.3).</p>
+  <details>
+    <summary>أرقام وتفاصيل ومصادر</summary>
+    <div class="inner">
+      <p>الأرقام بتختلف شوية من مصدر لمصدر حسب طريقة العد (سلع بس أو مع البترول، وسنة ميلادية أو مالية). بيانات منظمة التجارة العالمية قدرت 2025 بصادرات حوالي 50.5 مليار ووارداتنا حوالي 101 مليار.</p>
+      <p>في أول 9 شهور من السنة المالية 2025/26 العجز التجاري زاد 24.6% وبقى 47.8 مليار دولار. صادراتنا للاتحاد الأوروبي في 2025: 15.2 مليار دولار.</p>
+      <div class="src">المصادر: tradedata.pro (2025)، الجهاز المركزي للتعبئة العامة والإحصاء عبر أموال الغد والدستور، البنك المركزي عبر الأهرام أونلاين (يوليو 2026)، منظمة التجارة العالمية عبر الأهرام أونلاين (سبتمبر 2026)، Gencat.</div>
+    </div>
+  </details>
+</section>
+
+<section id="moving">
+  <h2>مصر بتتحرك إزاي؟</h2>
+  <div class="short"><b>الخلاصة</b><p>الظروف العالمية صعبة، لكن جوه مصر في خطوات بتحصل: مصانع جديدة، وأجور أعلى، وغلاء بينزل. ومحدش يقدر يضمن المستقبل لأنه بيعتمد على العالم كمان، لكن الاتجاه كويس.</p></div>
+  <div class="two">
+    <div class="ext"><h3>مصانع جديدة</h3>
+      <p>في المنطقة الاقتصادية لقناة السويس 212 مصنع شغال و176 تحت الإنشاء. شركات صينية أعلنت استثمارات حوالي 2.4 مليار دولار (لوجستيات وميناء السخنة ومنطقة صناعية)، وفي خطة لمجمع إطارات كبير. ومشروعات هندية زي مصنع سبائك حديد في وادي التكنولوجيا بسيناء.</p></div>
+    <div class="ext"><h3>دولارات داخلة</h3>
+      <p>تحويلات المصريين اللي شغالين بره زادت 20.4% (حوالي 13 مليار دولار في 3 شهور). والصادرات غير البترولية وصلت 48.6 مليار دولار في 2025، بزيادة 17%.</p></div>
+    <div class="ext"><h3>أجور أعلى</h3>
+      <p>رئيس الوزراء أعلن رفع الحد الأدنى للأجور لـ 8,000 جنيه من يوليو 2026، وزيادة 21% في بند الأجور في الموازنة.</p></div>
+    <div class="ext"><h3>الغلاء بينزل</h3>
+      <p>الغلاء السنوي نزل من 14.9% لـ 12%، والدولار نزل من حوالي 56 لحوالي 54 جنيه. والاقتصاد نما 5.1% في السنة المالية الماضية.</p></div>
+  </div>
+  <details>
+    <summary>أرقام وتفاصيل ومصادر</summary>
+    <div class="inner">
+      <p>بند الأجور في الموازنة معناه إجمالي المخصص للأجور، مش بالضرورة زيادة 21% في مرتب كل موظف. الحد الأدنى 8,000 جنيه بداية من يوليو 2026.</p>
+      <p>الأرقام المذكورة عن الاستثمارات إعلانات وخطط، ومش كلها اتنفذت لسه. محدش يقدر يتوقع قوة تأثير العالم على مصر في الفترة الجاية.</p>
+      <div class="src">المصادر: الأهرام أونلاين (6 سبتمبر 2026)، Arab News (28 أبريل 2026)، Zawya، العربية (1 أبريل 2026)، البنك المركزي المصري عبر مصراوي والبيان، الجهاز المركزي للتعبئة العامة والإحصاء، Daily News Egypt (صادرات 2025)، الخليج.</div>
+    </div>
+  </details>
+</section>
+
+<section id="us">
+  <h2>إحنا نعمل إيه؟</h2>
+  <div class="short"><b>الخلاصة</b><p>الظروف أكبر من أي فرد، لكن فهم الصورة وترشيد الاستهلاك والتأكد من الأخبار بيساعدوا كلنا.</p></div>
+  <ol class="steps">
+    <li><span>افهم قبل ما تصدّق أي خبر أو إشاعة عن الأسعار. شوف الرقم من مصدره (الجهاز المركزي للتعبئة والإحصاء، البنك المركزي، وزارة البترول).</span></li>
+    <li><span>رشّد الكهرباء والبنزين. الحكومة أعلنت إنها هتخفض استهلاك الجهات الحكومية من الكهرباء 20% ومن الوقود 30%، يعني الدولة بتبدأ بنفسها.</span></li>
+    <li><span>لو المنتج المحلي مناسب لك، اشتريه. كل جنيه بيتصرف على إنتاج مصري بيقلل الحاجة للدولار.</span></li>
+  </ol>
+  <details>
+    <summary>مصدر</summary>
+    <div class="inner"><div class="src">المصدر: قرار لجنة التسعير كما نشرته جريدة آخر الأخبار (10 ديسمبر 2026).</div></div>
+  </details>
+</section>
+
+<section id="words">
+  <h2>معاني الكلمات الصعبة</h2>
+  <dl>
+    <dt>الغلاء (التضخم)</dt><dd>نسبة زيادة الأسعار في سنة. لو 12% يعني اللي كان بـ 100 جنيه بقى بـ 112.</dd>
+    <dt>سعر الصرف</dt><dd>كام جنيه بتدفع علشان تشتري دولار.</dd>
+    <dt>الدعم</dt><dd>الدولة بتدفع جزء من تكلفة السلعة علشان تتباع بأرخص.</dd>
+    <dt>الاستيراد والتصدير</dt><dd>الاستيراد معناه نشتري من بره. التصدير معناه نبيع لبره.</dd>
+    <dt>العجز التجاري</dt><dd>الفرق لما نشتري من بره أكتر مما نبيع.</dd>
+    <dt>الفايدة</dt><dd>مكافأة البنك على فلوسك لو بتودعها، وتكلفة الفلوس لو بتقترض.</dd>
+    <dt>صندوق النقد الدولي</dt><dd>مؤسسة دولية بتقرض الدول بشروط، منها تقليل الدعم. مصر في برنامج معاه بقيمة 8 مليار دولار.</dd>
+  </dl>
+</section>
+
+<footer>
+  <strong>عن الموقع</strong>
+  <ul>
+    <li>الموقع مبادرة مستقلة ومش صادر عن أي جهة حكومية أو رسمية.</li>
+    <li>الأرقام من مصادر منشورة (الجهاز المركزي للتعبئة العامة والإحصاء، البنك المركزي، وزارة البترول، رويترز، الأهرام أونلاين، S&P Global وغيرها). مصدر كل رقم تحت كل موضوع.</li>
+    <li>الأرقام بتتغير، فاتأكد من الأحدث قبل ما تعتمد عليها. نتايج الحاسبات تقريبية.</li>
+    <li>ده شرح عام، مش نصيحة استثمار أو مال.</li>
+  </ul>
+</footer>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var fmt=function(n,d){return new Intl.NumberFormat('ar-EG',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d==null?0:d}).format(n)};
+  var P={"95":[24,26.5],"92":[22.25,24.5],"80":[20.75,22.75],"d":[20.5,22.5]};
+  function fuel(){
+    var p=P[$('f-type').value],l=Math.max(0,+$('f-l').value||0);
+    var a=l*p[0],b=l*p[1],diff=b-a;
+    $('f-out').innerHTML='كنت بتدفع <b class="num">'+fmt(a)+'</b> جنيه في الشهر. دلوقتي بتدفع <b class="num">'+fmt(b)+'</b> جنيه. يعني زيادة <b class="num">'+fmt(diff)+'</b> جنيه في الشهر، وحوالي <b class="num">'+fmt(diff*12)+'</b> جنيه في السنة.';
+  }
+  function dollar(){
+    var p=Math.max(0,+$('d-p').value||0),o=p*47.67,n=p*53.97;
+    $('d-out').innerHTML='من سنة كانت بـ <b class="num">'+fmt(o)+'</b> جنيه. دلوقتي بـ <b class="num">'+fmt(n)+'</b> جنيه. الزيادة <b class="num">'+fmt(n-o)+'</b> جنيه بس بسبب الدولار.';
+  }
+  function gold(){
+    var g=Math.max(0,+$('g-g').value||0),u=Math.max(0,+$('g-up').value||0);
+    var per=3790.45/31.1035*(21/24);
+    $('g-out').innerHTML='كل جنيه زيادة في الدولار بيزود الجرام عيار 21 حوالي <b class="num">'+fmt(per)+'</b> جنيه. يعني <b class="num">'+fmt(g)+'</b> جرام هيزيدوا حوالي <b class="num">'+fmt(per*g*u)+'</b> جنيه.';
+  }
+  [['f-type',fuel],['f-l',fuel],['d-p',dollar],['g-g',gold],['g-up',gold]].forEach(function(x){$(x[0]).addEventListener('input',x[1])});
+  fuel();dollar();gold();
+})();
+</script>
+</body>
+</html>
